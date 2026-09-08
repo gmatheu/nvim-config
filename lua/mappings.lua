@@ -222,4 +222,6 @@ maps.n["<A-O>"] = decrement_selection
 maps.x["<A-O>"] = decrement_selection
 maps.o["<A-O>"] = decrement_selection
 
+maps.n["yf"] = { ':let @+=expand("%")<CR>', desc = "Copy filename" }
+
 return maps

@@ -253,7 +253,7 @@ return {
   },
 
   {
-    "mickael-menu/zk-nvim",
+    "zk-org/zk-nvim",
     cmd = { "ZkIndex", "ZkNew", "ZkNotes", "ZkLinks", "ZkTags" },
     keys = {
       { "<Leader>zl", "<cmd>ZkLinks<CR>", desc = "List notes links (zk)" },
@@ -567,7 +567,13 @@ return {
             },
           },
         },
+        sources = {
+          gh_issue = {},
+          gh_pr = {},
+        },
       },
+      gitbrowse = {},
+      gh = {},
       scroll = {
         enabled = true,
         animate = {
@@ -650,10 +656,38 @@ return {
       },
       { "<leader>ff", function() require("snacks").picker.smart() end, desc = "Smart Find Files [snacks]" },
       { "<leader>gg", function() require("snacks").lazygit() end, desc = "Lazygit [snacks]" },
-      { "<leader>sn", function() require("snacks").scratch() end, desc = "Toggle Scratch Buffer [snacks]" },
-      { "<leader>so", function() require("snacks").scratch.open() end, desc = "Toggle Scratch Buffer [snacks]" },
-      { "<leader>sl", function() require("snacks").scratch.select() end, desc = "Select Scratch Buffer [snacks]" },
-      { "<leader>sp", function() require("snacks").profiler.scratch() end, desc = "Profiler Scratch Buffer [snacks]" },
+      {
+        "<leader>sn",
+        function() require("snacks").scratch() end,
+        desc = "Toggle Scratch Buffer [snacks]",
+      },
+      {
+        "<leader>so",
+        function() require("snacks").scratch.open() end,
+        desc = "Toggle Scratch Buffer [snacks]",
+      },
+      {
+        "<leader>sl",
+        function() require("snacks").scratch.select() end,
+        desc = "Select Scratch Buffer [snacks]",
+      },
+      {
+        "<leader>sp",
+        function() require("snacks").profiler.scratch() end,
+        desc = "Profiler Scratch Buffer [snacks]",
+      },
+      {
+        "<leader>gO",
+        function() require("snacks").gitbrowse() end,
+        desc = "Open in git web platform [snacks]",
+      },
+      {
+        "<leader>gP",
+        function() require("snacks").picker.gh_pr() end,
+        desc = "Search pull requests [snacks]",
+      },
+      { "<leader>gI", function() require("snacks").picker.gh_issue() end, desc = "Search git issues [snacks]" },
+      { "<leader>ch", function() require("snacks").picker.command_history() end, desc = "Command history [snacks]" },
       {
         "<LocalLeader>Xis",
         function() require("snacks").profiler.start() end,
