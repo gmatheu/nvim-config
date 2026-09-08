@@ -62,6 +62,21 @@ return {
       },
       phpactor = {
         root_markers = { "composer.json", ".phpactor.json", ".phpactor.yml" },
+        settings = {
+          -- Tell Phpactor to aggressively look for your ide_helper files
+          ["indexer.include"] = {
+            "_ide_helper.php",
+            "_ide_helper_models.php",
+            ".phpstorm.meta.php",
+          },
+          -- Skip heavy frontend or cache directories to speed up performance
+          ["indexer.exclude"] = {
+            "/vendor/**/Tests/**/*",
+            "/vendor/**/tests/**/*",
+            "/storage/**/*",
+            "/node_modules/**/*",
+          },
+        },
       },
       denols = {
         root_dir = require("lspconfig.util").root_pattern("deno.json", "deno.jsonc"),
