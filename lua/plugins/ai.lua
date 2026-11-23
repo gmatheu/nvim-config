@@ -721,6 +721,7 @@ return {
     "yetone/avante.nvim",
     -- event = "VeryLazy",
     -- lazy = false,
+    enabled = false,
     opts = {
       ---@alias Provider "claude" | "openai" | "azure" | "gemini" | "cohere" | "copilot" | string
       provider = "claude", -- Recommend using Claude
@@ -946,6 +947,7 @@ return {
 
   {
     "milanglacier/minuet-ai.nvim",
+    enabled = false,
 
     config = function()
       require("minuet").setup {
@@ -992,7 +994,7 @@ return {
     "cursortab/cursortab.nvim",
     -- version = "*",  -- Use latest tagged version for more stability
     build = "cd server && go build",
-    enabled = true,
+    enabled = false,
     config = function()
       require("cursortab").setup {
         provider = {
