@@ -19,7 +19,16 @@ maps.n["<LocalLeader>cic"] = {
 }
 
 -- User --
-maps.n["<Leader>q"] = { "", desc = "do nothing [was: quit]" }
+-- Native multicursor (Nvim 0.13): deleting the "nvim.multicursor" extmarks deletes the cursors;
+-- the session is snapshotted so "gQ" (or <Leader>Q) restores it.
+local function clear_multicursors()
+  local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end
+
+maps.n["<C-n>"] = { "zq*", desc = "Cursor at every match [native]" }
+maps.n["<Leader>q"] = { clear_multicursors, desc = "Clear multicursors [native]" }
+maps.n["<Leader>Q"] = { "gQ", desc = "Restore last multicursors [native]" }
 maps.n["<Leader>c"] = { "", desc = "do nothing [was: close buffer]" }
 -- go to  beginning and end
 maps.i["<C-b>"] = { "<ESC>^i", desc = "beginning of line" }
@@ -37,7 +46,13 @@ maps.n["<Leader>,"] = { "<cmd> :e#<CR>", desc = "Switch Last buffer" }
 maps.n[";"] = { ":", desc = "enter command mode" }
 
 maps.n["<ESC>"] = { "<cmd> noh <CR>", desc = "no highlight" }
-maps.n["<ESC><ESC>"] = { "<cmd> nohlsearch<CR>", desc = "no highlight" }
+maps.n["<ESC><ESC>"] = {
+  function()
+    clear_multicursors()
+    vim.cmd.nohlsearch()
+  end,
+  desc = "Clear multicursors + nohlsearch [native]",
+}
 
 -- switch between windows
 maps.n["<C-h>"] = { "<C-w>h", desc = "window left" }
