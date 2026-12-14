@@ -19,6 +19,8 @@ maps.n["<LocalLeader>cic"] = {
 }
 
 -- User --
+maps.n["<Leader>c"] = { "", desc = "do nothing [was: close buffer]" }
+
 -- Native multicursor (Nvim 0.13): deleting the "nvim.multicursor" extmarks deletes the cursors;
 -- the session is snapshotted so "gQ" (or <Leader>Q) restores it.
 local function clear_multicursors()
@@ -29,7 +31,6 @@ end
 maps.n["<C-n>"] = { "zq*", desc = "Cursor at every match [native]" }
 maps.n["<Leader>q"] = { clear_multicursors, desc = "Clear multicursors [native]" }
 maps.n["<Leader>Q"] = { "gQ", desc = "Restore last multicursors [native]" }
-maps.n["<Leader>c"] = { "", desc = "do nothing [was: close buffer]" }
 -- go to  beginning and end
 maps.i["<C-b>"] = { "<ESC>^i", desc = "beginning of line" }
 maps.i["<C-e>"] = { "<End>", desc = "end of line" }
@@ -237,6 +238,6 @@ maps.n["<A-O>"] = decrement_selection
 maps.x["<A-O>"] = decrement_selection
 maps.o["<A-O>"] = decrement_selection
 
-maps.n["yf"] = { ':let @+=expand("%")<CR>', desc = "Copy filename" }
+maps.n["yf"] = { "", desc = "Copy filename" }
 
 return maps
